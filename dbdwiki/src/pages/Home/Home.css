@@ -1,0 +1,349 @@
+/* Remove scroll padrão e define um fundo base */
+body {
+  overflow-x: hidden;
+  background-color: #000;
+}
+
+.home-container-reimagined {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+}
+
+/* --- SEÇÃO 1: HERO --- */
+.hero-reimagined {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 150px #000; /* Vinheta para focar no centro */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.4) 0%,rgba(0,0,0,0.9) 100%);
+  z-index: 1;
+}
+
+.hero-content-reimagined {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-content-reimagined h1 {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 5.5vw; /* Tamanho responsivo */
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 5px;
+}
+
+.hero-content-reimagined p {
+  font-size: 1.5rem;
+  color: var(--color-secondary);
+  margin-top: 10px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+/* --- EFEITO GLITCH SUAVIZADO --- */
+.glitch {
+  position: relative;
+  animation: glitch-subtle 4s infinite; /* Animação principal mais lenta */
+}
+.glitch:before, .glitch:after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Camada 1 do glitch: deslocamento vermelho/magenta */
+.glitch:before {
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  /* Animação de "corte" mais lenta e com menos passos */
+  animation: glitch-anim-1-subtle 3s infinite linear alternate-reverse;
+}
+
+/* Camada 2 do glitch: deslocamento ciano */
+.glitch:after {
+  left: -2px;
+  text-shadow: -1px 0 #00fff9;
+  /* Animação de "corte" mais lenta e com menos passos */
+  animation: glitch-anim-2-subtle 4s infinite linear alternate-reverse;
+}
+
+/* Keyframes da animação principal (mudança de sombra) - MENOS MUDANÇAS */
+@keyframes glitch-subtle {
+  0% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.35); }
+  25% { text-shadow: -0.05em 0 0 rgba(0, 255, 0, 0.35); }
+  50% { text-shadow: 0.05em 0.05em 0 rgba(0, 0, 255, 0.35); }
+  100% { text-shadow: -0.05em -0.05em 0 rgba(255,0,255,0.35); }
+}
+
+/* Keyframes da animação de "corte" 1 - MAIS SUTIL */
+@keyframes glitch-anim-1-subtle {
+  0% { clip-path: polygon(0 45%, 100% 45%, 100% 55%, 0 55%); }
+  50% { clip-path: polygon(0 48%, 100% 48%, 100% 52%, 0 52%); }
+  100% { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
+}
+
+/* Keyframes da animação de "corte" 2 - MAIS SUTIL */
+@keyframes glitch-anim-2-subtle {
+  0% { clip-path: polygon(0 2%, 100% 2%, 100% 5%, 0 5%); }
+  33% { clip-path: polygon(0 95%, 100% 95%, 100% 98%, 0 98%); }
+  66% { clip-path: polygon(0 33%, 100% 33%, 100% 38%, 0 38%); }
+  100% { clip-path: polygon(0 62%, 100% 62%, 100% 68%, 0 68%); }
+}
+
+
+/* Indicador de Rolagem */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  z-index: 3;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+.scroll-indicator .arrow {
+  width: 2px;
+  height: 30px;
+  background-color: rgba(255, 255, 255, 0.7);
+  margin: 10px auto 0;
+  animation: scroll-down 2s infinite;
+}
+@keyframes scroll-down { 0% { transform: translateY(-10px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+
+/* --- SEÇÃO 2: INTRO --- */
+.intro-section {
+  padding: 100px 50px;
+  text-align: center;
+}
+.intro-section p {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--color-secondary);
+}
+
+/* --- SEÇÃO 3: ROLES --- */
+.roles-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Faz os cards terem a mesma altura */
+  padding: 50px 0;
+  background-color: #050505;
+}
+
+.role-card {
+  width: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.roles-section:hover .role-card {
+  width: 45%;
+}
+
+.roles-section .role-card:hover {
+  width: 55%;
+}
+
+.role-image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.role-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.role-card:hover .role-image {
+  transform: scale(1.1);
+}
+
+.role-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transition: background-color 0.5s ease;
+}
+
+.killer-overlay { background: linear-gradient(90deg, rgba(0,0,0,0.9) 30%, rgba(139,0,0,0.3) 100%); }
+.survivor-overlay { background: linear-gradient(-90deg, rgba(0,0,0,0.9) 30%, rgba(0,100,255,0.3) 100%); }
+
+.role-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px;
+  max-width: 500px;
+  transition: opacity 0.5s ease;
+}
+
+.role-card:not(:hover) .role-content {
+    opacity: 0.8;
+}
+
+.role-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.role-title {
+  font-size: 4rem;
+  margin: 10px 0 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.killer-card .role-title { color: var(--color-primary); }
+.survivor-card .role-title { color: #64b5f6; }
+
+
+.role-description {
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+.role-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.killer-card .role-button {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.killer-card .role-button:hover { background-color: #fff; color: var(--color-primary); }
+
+.survivor-card .role-button {
+  background-color: #64b5f6;
+  color: #000;
+}
+.survivor-card .role-button:hover { background-color: #fff; color: #64b5f6; }
+
+
+/* --- SEÇÃO 4: PERK --- */
+.perk-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    padding: 120px 50px;
+    background-color: #000;
+}
+
+.perk-content {
+    max-width: 500px;
+}
+.perk-content h2 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+.perk-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-secondary);
+}
+
+.perk-showcase {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.perk-icon-showcase {
+    width: 120px;
+    height: 120px;
+    z-index: 2;
+}
+
+.perk-rings .ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s infinite ease-out;
+}
+.perk-rings .ring:nth-child(1) { width: 150px; height: 150px; animation-delay: 0s; }
+.perk-rings .ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 1s; }
+.perk-rings .ring:nth-child(3) { width: 250px; height: 250px; animation-delay: 2s; }
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+}
+
+/* --- SEÇÃO 5: NOTÍCIAS --- */
+.news-section-reimagined {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #050505;
+}
+.news-section-reimagined h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+.news-placeholder-reimagined {
+    font-family: 'Courier New', Courier, monospace;
+    border: 1px solid var(--color-border);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #00ff41; /* Cor de terminal */
+    background-color: rgba(0, 255, 65, 0.05);
+    text-align: left;
+}
+.news-placeholder-reimagined p {
+    line-height: 1.8;
+}

@@ -1,0 +1,39 @@
+/* Importando uma fonte temática do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap');
+
+:root {
+  /* Paleta de Cores Inspirada em Dead by Daylight */
+  --color-primary: #FF0000; /* Vermelho sangue para detalhes */
+  --color-secondary: #D9D9D9; /* Cinza claro para textos */
+  --color-background: #121212; /* Fundo principal escuro */
+  --color-surface: #1E1E1E; /* Cor de superfície para cards e header/footer */
+  --color-border: #444444; /* Cor para bordas sutis */
+  --font-primary: 'Roboto Condensed', sans-serif;
+}
+
+/* Reset básico e configurações globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-secondary);
+  background-image: url('../assets/images/background.png');
+  background-size: cover;
+  background-attachment: fixed;
+  overflow-y: scroll;
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary);
+}

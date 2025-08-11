@@ -1,0 +1,20 @@
+.survivor-detail-page .detail-header {
+    border-left-color: #64b5f6; /* Cor de realce azul */
+}
+
+.survivor-detail-page .character-portrait {
+    border-color: #64b5f6;
+}
+
+.survivor-detail-page .detail-section h2 {
+    border-bottom-color: #64b5f6;
+}
+
+.survivor-detail-page .perk-card:hover img {
+    box-shadow: 0 0 15px #64b5f6;
+}
+
+/* Reutiliza a maior parte dos estilos do KillerDetail.css,
+   mas podemos adicionar classes específicas se necessário.
+   O código abaixo garante que os estilos base sejam aplicados. */
+@import url('../KillerDetail/KillerDetail.css');

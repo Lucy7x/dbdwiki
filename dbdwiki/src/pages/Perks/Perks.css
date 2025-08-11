@@ -1,0 +1,137 @@
+.perks-page-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: var(--color-secondary);
+}
+
+.perks-header h1 {
+    color: #f7ca55; /* Dourado/Amarelo para perks */
+    text-shadow: 0 0 10px #f7ca55;
+}
+
+.perks-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    background-color: var(--color-surface);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    background-color: #1a1a1a;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.filter-buttons button {
+    background: none;
+    border: none;
+    color: #aaa;
+    padding: 8px 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.filter-buttons button:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.filter-buttons button.active {
+    background-color: #f7ca55;
+    color: #000;
+}
+.filter-buttons button.active.killer {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+.filter-buttons button.active.survivor {
+    background-color: #64b5f6;
+    color: #000;
+}
+
+.perk-search-bar {
+    padding: 10px;
+    background-color: #222;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: #fff;
+    width: 250px;
+    font-size: 1rem;
+}
+
+.perks-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 20px;
+}
+
+.perk-gallery-card {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    cursor: pointer;
+}
+
+.perk-gallery-card img {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    border: 3px solid #444;
+    transition: all 0.2s ease;
+}
+
+.perk-gallery-card:hover img {
+    transform: scale(1.1);
+    border-color: #fff;
+}
+
+/* Cores de borda por tipo de perk */
+.perk-gallery-card[data-perk-type="killer"]:hover img {
+    border-color: var(--color-primary);
+}
+.perk-gallery-card[data-perk-type="survivor"]:hover img {
+    border-color: #64b5f6;
+}
+
+.perk-gallery-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 105%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 10px;
+    border-radius: 4px;
+    z-index: 10;
+    width: max-content; /* Largura se ajusta ao conteúdo */
+    border: 1px solid var(--color-border);
+    transition: opacity 0.2s;
+    pointer-events: none;
+    text-align: center;
+}
+
+.perk-gallery-card:hover .perk-gallery-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.perk-gallery-tooltip strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.perk-gallery-tooltip span {
+    font-size: 0.8rem;
+    color: #aaa;
+}
